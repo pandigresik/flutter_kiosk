@@ -1,0 +1,76 @@
+name: Release to Google Play Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: 'Release track'
+        required: true
+        default: 'internal'
+        type: choice
+        options:
+        - internal
+        - alpha
+        - beta
+        - production
+      status:
+        description: 'Release status'
+        required: true
+        default: 'completed'
+        type: choice
+        options:
+        - draft
+        - completed
+        - halted
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        path: flutter_kiosk
+        
+    - name: Setup Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+        
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.38.0'
+        channel: 'stable'
+        cache: true
+        cache-path: flutter_kiosk/.flutter_tool_state
+        
+    - name: Get Flutter dependencies
+      working-directory: flutter_kiosk
+      run: flutter pub get
+      
+    - name: Build App Bundle
+      working-directory: flutter_kiosk
+      run: flutter build appbundle --release
+      
+    - name: Deploy to Google Play
+      if: secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_KEY != ''
+      uses: r0adkll/upload-google-play@v1
+      with:
+        serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_KEY }}
+        packageName: com.example.antrian_kiosk
+        releaseFiles: flutter_kiosk/build/app/outputs/bundle/release/app-release.aab
+        track: ${{ github.event.inputs.track }}
+        status: ${{ github.event.inputs.status }}
+        whatsNewDirectory: flutter_kiosk/fastlane/metadata/android
+        
+    - name: Notify Slack (optional)
+      if: secrets.SLACK_WEBHOOK_URL != ''
+      uses: 8398a7/action-slack@v3
+      with:
+        status: ${{ job.status }}
+        channel: '#deployments'
+        webhook_url: ${{ secrets.SLACK_WEBHOOK_URL }}
+        fields: repo,message,commit,author,action,eventName,ref,workflow

@@ -1,0 +1,127 @@
+name: Build Flutter Kiosk App
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  release:
+    types: [ published ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        path: flutter_kiosk
+        
+    - name: Setup Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+        
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.38.0'
+        channel: 'stable'
+        cache: true
+        cache-path: flutter_kiosk/.flutter_tool_state
+        cache-key: 'flutter-gradle-${{ runner.os }}'
+        
+    - name: Get Flutter dependencies
+      working-directory: flutter_kiosk
+      run: flutter pub get
+      
+    - name: Verify Flutter formatting
+      working-directory: flutter_kiosk
+      run: dart format --set-exit-if-changed .
+      
+    - name: Analyze Flutter code
+      working-directory: flutter_kiosk
+      run: flutter analyze
+      
+    - name: Build APK
+      working-directory: flutter_kiosk
+      run: flutter build apk --release --target-platform android-arm64
+      
+    - name: Build App Bundle
+      working-directory: flutter_kiosk
+      run: flutter build appbundle --release
+      
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: flutter-kiosk-apk
+        path: flutter_kiosk/build/app/outputs/flutter-apk/app-release.apk
+        
+    - name: Upload App Bundle
+      uses: actions/upload-artifact@v4
+      with:
+        name: flutter-kiosk-aab
+        path: flutter_kiosk/build/app/outputs/bundle/release/app-release.aab
+        
+    - name: Generate build info
+      run: |
+        echo "Build Information:" > build-info.txt
+        echo "Commit: ${{ github.sha }}" >> build-info.txt
+        echo "Branch: ${{ github.ref_name }}" >> build-info.txt
+        echo "Date: $(date)" >> build-info.txt
+        echo "Flutter Version: $(flutter --version)" >> build-info.txt
+        
+    - name: Upload build info
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-info
+        path: build-info.txt
+
+  # Job untuk release ke Google Play (jika ada secret)
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'release' && github.event.action == 'published'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        path: flutter_kiosk
+        
+    - name: Setup Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+        
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.19.0'
+        channel: 'stable'
+        cache: true
+        cache-path: flutter_kiosk/.flutter_tool_state
+        
+    - name: Get Flutter dependencies
+      working-directory: flutter_kiosk
+      run: flutter pub get
+      
+    - name: Download App Bundle
+      uses: actions/download-artifact@v4
+      with:
+        name: flutter-kiosk-aab
+        path: flutter_kiosk/build/app/outputs/bundle/release/
+        
+    - name: Deploy to Google Play
+      if: secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_KEY != ''
+      uses: r0adkll/upload-google-play@v1
+      with:
+        serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_KEY }}
+        packageName: com.example.antrian_kiosk
+        releaseFiles: flutter_kiosk/build/app/outputs/bundle/release/app-release.aab
+        track: production
+        status: completed
+        whatsNewDirectory: flutter_kiosk/fastlane/metadata/android

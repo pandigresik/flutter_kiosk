@@ -1,0 +1,137 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        path: flutter_kiosk
+        
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.38.0'
+        channel: 'stable'
+        cache: true
+        cache-path: flutter_kiosk/.flutter_tool_state
+        
+    - name: Get Flutter dependencies
+      working-directory: flutter_kiosk
+      run: flutter pub get
+      
+    - name: Verify Flutter formatting
+      working-directory: flutter_kiosk
+      run: dart format --set-exit-if-changed .
+      
+    - name: Analyze Flutter code
+      working-directory: flutter_kiosk
+      run: flutter analyze
+      
+    - name: Run unit tests
+      working-directory: flutter_kiosk
+      run: flutter test --coverage
+      
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        file: flutter_kiosk/coverage/lcov.info
+        flags: unittests
+        name: codecov-umbrella
+
+  build_android:
+    name: Build Android
+    runs-on: ubuntu-latest
+    needs: test
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        path: flutter_kiosk
+        
+    - name: Setup Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+        
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.19.0'
+        channel: 'stable'
+        cache: true
+        cache-path: flutter_kiosk/.flutter_tool_state
+        
+    - name: Get Flutter dependencies
+      working-directory: flutter_kiosk
+      run: flutter pub get
+      
+    - name: Build APK
+      working-directory: flutter_kiosk
+      run: flutter build apk --release --target-platform android-arm64
+      
+    - name: Build App Bundle
+      working-directory: flutter_kiosk
+      run: flutter build appbundle --release
+      
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: flutter-kiosk-apk
+        path: flutter_kiosk/build/app/outputs/flutter-apk/app-release.apk
+        retention-days: 30
+        
+    - name: Upload App Bundle
+      uses: actions/upload-artifact@v4
+      with:
+        name: flutter-kiosk-aab
+        path: flutter_kiosk/build/app/outputs/bundle/release/app-release.aab
+        retention-days: 30
+
+  security_scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    needs: test
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        path: flutter_kiosk
+        
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.19.0'
+        channel: 'stable'
+        cache: true
+        cache-path: flutter_kiosk/.flutter_tool_state
+        
+    - name: Get Flutter dependencies
+      working-directory: flutter_kiosk
+      run: flutter pub get
+      
+    - name: Run security scan
+      working-directory: flutter_kiosk
+      run: |
+        flutter pub deps --style=tree > dependencies.txt
+        # Check for known vulnerabilities
+        echo "Scanning for security vulnerabilities..."
+        # Add your security scanning tools here
+        
+    - name: Upload dependencies
+      uses: actions/upload-artifact@v4
+      with:
+        name: dependencies
+        path: flutter_kiosk/dependencies.txt

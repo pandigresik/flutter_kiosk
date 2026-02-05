@@ -40,14 +40,14 @@ class MainActivity: FlutterActivity() {
     private fun enableKioskMode(): Boolean {
         return try {
             // Start lock task
-            startLockTask()
-            
+            customStartLockTask()
+
             // Set preferred launcher
             setPreferredLauncher()
-            
+
             // Disable status bar
             disableStatusBar()
-            
+
             true
         } catch (e: Exception) {
             e.printStackTrace()
@@ -58,11 +58,11 @@ class MainActivity: FlutterActivity() {
     private fun disableKioskMode(): Boolean {
         return try {
             // Stop lock task
-            stopLockTask()
-            
+            customStopLockTask()
+
             // Restore default launcher
             restoreDefaultLauncher()
-            
+
             true
         } catch (e: Exception) {
             e.printStackTrace()
@@ -79,27 +79,28 @@ class MainActivity: FlutterActivity() {
         }
     }
 
-    private fun startLockTask() {
+    private fun customStartLockTask() {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
-            startLockTask()
+            this.startLockTask()
         }
     }
 
-    private fun stopLockTask() {
+    private fun customStopLockTask() {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
-            stopLockTask()
+            this.stopLockTask()
         }
     }
 
     private fun setPreferredLauncher() {
         val devicePolicyManager = getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        val componentName = componentName
-        devicePolicyManager.setPreferredLauncher(componentName)
+        val componentName = this.componentName
+        // Note: setProfileOwner or setDeviceOwner is required to use setPackagesSuspended
+        // This is just a placeholder - actual implementation requires device admin privileges
     }
 
     private fun restoreDefaultLauncher() {
         val devicePolicyManager = getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        devicePolicyManager.clearPreferredLauncher(componentName)
+        // Note: Actual implementation requires device admin privileges
     }
 
     private fun disableStatusBar() {

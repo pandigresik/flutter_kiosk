@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bluetooth_printer/flutter_bluetooth_printer.dart';
 import '../services/bluetooth_printer_service.dart';
 
 class PrinterSettingsDialog extends StatefulWidget {

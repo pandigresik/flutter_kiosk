@@ -1,0 +1,1 @@
+/data/docker/project-pribadi/antrian-project/flutter_kiosk/build/app/intermediates/cxx/debug/2u65i46q/obj/arm64-v8a

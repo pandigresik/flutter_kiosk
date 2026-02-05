@@ -1,48 +1,51 @@
+import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/service.dart';
 import '../services/database_service.dart';
 
-final servicesProvider = StateNotifierProvider<List<Service>>((ref) {
-  return ServicesNotifier(ref);
+final servicesProvider = AsyncNotifierProvider<ServicesNotifier, List<Service>>(() {
+  return ServicesNotifier();
 });
 
-class ServicesNotifier extends StateNotifier<List<Service>> {
-  ServicesNotifier(this.ref) : super([]);
-
+class ServicesNotifier extends AsyncNotifier<List<Service>> {
   final DatabaseService _databaseService = DatabaseService.instance;
-  bool _isLoading = false;
 
-  Future<void> loadServices() async {
-    _isLoading = true;
-    state = [];
-    
+  @override
+  FutureOr<List<Service>> build() async {
+    return await loadServices();
+  }
+
+  Future<List<Service>> loadServices() async {
+    state = const AsyncValue.loading(); // Show loading state
+
     try {
       // Try to get from local database first
       final localServices = await _databaseService.getServices();
       if (localServices.isNotEmpty) {
-        state = localServices;
-        _isLoading = false;
-        return;
+        state = AsyncValue.data(localServices);
+        return localServices;
       }
-      
+
       // If no local services, try to sync from server
       // This would require API service implementation
-      state = [];
+      final emptyList = <Service>[];
+      state = AsyncValue.data(emptyList);
+      return emptyList;
     } catch (e) {
-      // Handle error
-    } finally {
-      _isLoading = false;
+      state = AsyncValue.error(e, StackTrace.current);
+      rethrow;
     }
   }
 
   Future<void> syncServices(List<Service> services) async {
     try {
       await _databaseService.saveServices(services);
-      state = services;
+      state = AsyncValue.data([...services]); // Using spread operator to create a new list
     } catch (e) {
-      // Handle error
+      state = AsyncValue.error(e, StackTrace.current);
+      rethrow;
     }
   }
 
-  bool get isLoading => _isLoading;
+  bool get isLoading => state.isLoading;
 }

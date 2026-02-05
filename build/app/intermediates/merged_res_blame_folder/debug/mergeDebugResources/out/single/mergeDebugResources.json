@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "com.example.antrian_kiosk.app-debug-6:/mipmap-hdpi_ic_launcher.xml.flat",
+        "source": "com.example.antrian_kiosk.app-main-1:/mipmap-hdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/ahmad/.gradle/daemon/8.9/com.example.antrian_kiosk.app-debug-6:/drawable_launch_background.xml.flat",
+        "source": "/home/ahmad/.gradle/daemon/8.9/com.example.antrian_kiosk.app-main-1:/drawable/launch_background.xml"
+    },
+    {
+        "merged": "com.example.antrian_kiosk.app-debug-6:/mipmap-xxhdpi_ic_launcher.xml.flat",
+        "source": "com.example.antrian_kiosk.app-main-1:/mipmap-xxhdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.antrian_kiosk.app-debug-6:/mipmap-mdpi_ic_launcher.xml.flat",
+        "source": "com.example.antrian_kiosk.app-main-1:/mipmap-mdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.antrian_kiosk.app-debug-6:/mipmap-xhdpi_ic_launcher.xml.flat",
+        "source": "com.example.antrian_kiosk.app-main-1:/mipmap-xhdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.antrian_kiosk.app-debug-6:/mipmap-xxxhdpi_ic_launcher.xml.flat",
+        "source": "com.example.antrian_kiosk.app-main-1:/mipmap-xxxhdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/ahmad/.gradle/daemon/8.9/com.example.antrian_kiosk.app-debug-6:/xml_device_admin.xml.flat",
+        "source": "/home/ahmad/.gradle/daemon/8.9/com.example.antrian_kiosk.app-main-1:/xml/device_admin.xml"
+    }
+]

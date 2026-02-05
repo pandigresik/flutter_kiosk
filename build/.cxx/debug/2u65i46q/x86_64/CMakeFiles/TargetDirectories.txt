@@ -1,0 +1,2 @@
+/data/docker/project-pribadi/antrian-project/flutter_kiosk/build/.cxx/debug/2u65i46q/x86_64/CMakeFiles/edit_cache.dir
+/data/docker/project-pribadi/antrian-project/flutter_kiosk/build/.cxx/debug/2u65i46q/x86_64/CMakeFiles/rebuild_cache.dir

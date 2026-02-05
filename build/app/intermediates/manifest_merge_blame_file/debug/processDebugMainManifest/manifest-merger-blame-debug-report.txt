@@ -1,0 +1,255 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.example.antrian_kiosk"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="36" />
+10
+11    <!-- Permissions for Bluetooth -->
+12    <uses-permission android:name="android.permission.BLUETOOTH" />
+12-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:4:5-68
+12-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:4:22-65
+13    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+13-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:5:5-74
+13-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:5:22-71
+14    <uses-permission
+14-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:6:5-7:58
+15        android:name="android.permission.BLUETOOTH_SCAN"
+15-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:6:22-70
+16        android:usesPermissionFlags="neverForLocation" />
+16-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:7:9-55
+17    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+17-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:8:5-76
+17-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:8:22-73
+18    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+18-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:9:5-79
+18-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:9:22-76
+19    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+19-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:10:5-81
+19-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:10:22-78
+20
+21    <!-- Permissions for Kiosk Mode -->
+22    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+22-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:13:5-78
+22-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:13:22-75
+23    <uses-permission android:name="android.permission.REORDER_TASKS" />
+23-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:14:5-72
+23-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:14:22-69
+24    <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
+24-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:15:5-75
+24-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:15:22-72
+25
+26    <!-- Permissions for Network -->
+27    <uses-permission android:name="android.permission.INTERNET" />
+27-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:18:5-67
+27-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:18:22-64
+28    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+28-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:19:5-79
+28-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:19:22-76
+29
+30    <!-- Permissions for Storage -->
+31    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+31-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:22:5-80
+31-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:22:22-77
+32    <uses-permission
+32-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:23:5-24:38
+33        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+33-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:23:22-78
+34        android:maxSdkVersion="28" />
+34-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:24:9-35
+35
+36    <permission
+36-->[androidx.core:core:1.13.1] /home/ahmad/.gradle/caches/8.9/transforms/85722e734c92e2ab173679d8697124ee/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+37        android:name="com.example.antrian_kiosk.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+37-->[androidx.core:core:1.13.1] /home/ahmad/.gradle/caches/8.9/transforms/85722e734c92e2ab173679d8697124ee/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+38        android:protectionLevel="signature" />
+38-->[androidx.core:core:1.13.1] /home/ahmad/.gradle/caches/8.9/transforms/85722e734c92e2ab173679d8697124ee/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+39
+40    <uses-permission android:name="com.example.antrian_kiosk.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+40-->[androidx.core:core:1.13.1] /home/ahmad/.gradle/caches/8.9/transforms/85722e734c92e2ab173679d8697124ee/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+40-->[androidx.core:core:1.13.1] /home/ahmad/.gradle/caches/8.9/transforms/85722e734c92e2ab173679d8697124ee/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+41
+42    <application
+43        android:name="android.app.Application"
+43-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:28:9-42
+44        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+44-->[androidx.core:core:1.13.1] /home/ahmad/.gradle/caches/8.9/transforms/85722e734c92e2ab173679d8697124ee/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+45        android:debuggable="true"
+46        android:extractNativeLibs="false"
+47        android:icon="@mipmap/ic_launcher"
+47-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:29:9-43
+48        android:label="Antrian Kiosk"
+48-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:27:9-38
+49        android:usesCleartextTraffic="true" >
+49-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:30:9-44
+50
+51        <!-- This is required for Flutter 2.0+ to use the v2 embedding. -->
+52        <meta-data
+52-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:33:9-35:33
+53            android:name="flutterEmbedding"
+53-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:34:13-44
+54            android:value="2" />
+54-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:35:13-30
+55
+56        <!-- Kiosk Mode Configuration -->
+57        <activity
+57-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:38:9-73:20
+58            android:name="com.example.antrian_kiosk.MainActivity"
+58-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:39:13-41
+59            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|uiMode"
+59-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:43:13-132
+60            android:exported="true"
+60-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:40:13-36
+61            android:hardwareAccelerated="true"
+61-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:44:13-47
+62            android:launchMode="singleTop"
+62-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:41:13-43
+63            android:screenOrientation="landscape"
+63-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:45:13-50
+64            android:theme="@style/LaunchTheme"
+64-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:42:13-47
+65            android:vmSafeMode="true"
+65-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:47:13-38
+66            android:windowSoftInputMode="stateHidden" >
+66-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:46:13-54
+67
+68            <!--
+69                 Specifies an Android theme to apply to this Activity as soon as
+70                 the Android process has started. This theme is visible to the user
+71                 while the Flutter UI initializes. After that, this theme continues
+72                 to determine the Window background behind the Flutter UI.
+73            -->
+74            <meta-data
+74-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:52:13-55:17
+75                android:name="io.flutter.embedding.android.NormalTheme"
+75-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:53:15-70
+76                android:resource="@style/NormalTheme" />
+76-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:54:15-52
+77            <!-- This is required for Flutter 2.0+ to use the v2 embedding. -->
+78            <meta-data
+78-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:57:13-60:17
+79                android:name="io.flutter.embedding.android.SplashScreenDrawable"
+79-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:58:15-79
+80                android:resource="@drawable/launch_background" />
+80-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:59:15-61
+81            <meta-data
+81-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:62:13-64:37
+82                android:name="io.flutter.embedding.android.EmbeddingVersion"
+82-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:63:17-77
+83                android:value="2" />
+83-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:64:17-34
+84
+85            <!-- Make this app the home screen -->
+86            <intent-filter>
+86-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:67:13-72:29
+87                <action android:name="android.intent.action.MAIN" />
+87-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:68:17-69
+87-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:68:25-66
+88
+89                <category android:name="android.intent.category.HOME" />
+89-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:69:17-73
+89-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:69:27-70
+90                <category android:name="android.intent.category.DEFAULT" />
+90-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:70:17-76
+90-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:70:27-73
+91                <category android:name="android.intent.category.LAUNCHER" />
+91-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:71:17-77
+91-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:71:27-74
+92            </intent-filter>
+93        </activity>
+94
+95        <!-- Device Admin Receiver for Kiosk Mode -->
+96        <receiver
+96-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:76:9-83:20
+97            android:name="com.example.antrian_kiosk.DeviceAdminReceiver"
+97-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:77:13-48
+98            android:label="Antrian Kiosk Admin"
+98-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:78:13-48
+99            android:permission="android.permission.BIND_DEVICE_ADMIN" >
+99-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:79:13-70
+100            <meta-data
+100-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:80:13-82:56
+101                android:name="android.app.device_admin"
+101-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:81:17-56
+102                android:resource="@xml/device_admin" />
+102-->/data/docker/project-pribadi/antrian-project/flutter_kiosk/android/app/src/main/AndroidManifest.xml:82:17-53
+103        </receiver>
+104
+105        <uses-library
+105-->[androidx.window:window:1.2.0] /home/ahmad/.gradle/caches/8.9/transforms/2ca3502e73b531dcfb5e433fc0c201be/transformed/jetified-window-1.2.0/AndroidManifest.xml:23:9-25:40
+106            android:name="androidx.window.extensions"
+106-->[androidx.window:window:1.2.0] /home/ahmad/.gradle/caches/8.9/transforms/2ca3502e73b531dcfb5e433fc0c201be/transformed/jetified-window-1.2.0/AndroidManifest.xml:24:13-54
+107            android:required="false" />
+107-->[androidx.window:window:1.2.0] /home/ahmad/.gradle/caches/8.9/transforms/2ca3502e73b531dcfb5e433fc0c201be/transformed/jetified-window-1.2.0/AndroidManifest.xml:25:13-37
+108        <uses-library
+108-->[androidx.window:window:1.2.0] /home/ahmad/.gradle/caches/8.9/transforms/2ca3502e73b531dcfb5e433fc0c201be/transformed/jetified-window-1.2.0/AndroidManifest.xml:26:9-28:40
+109            android:name="androidx.window.sidecar"
+109-->[androidx.window:window:1.2.0] /home/ahmad/.gradle/caches/8.9/transforms/2ca3502e73b531dcfb5e433fc0c201be/transformed/jetified-window-1.2.0/AndroidManifest.xml:27:13-51
+110            android:required="false" />
+110-->[androidx.window:window:1.2.0] /home/ahmad/.gradle/caches/8.9/transforms/2ca3502e73b531dcfb5e433fc0c201be/transformed/jetified-window-1.2.0/AndroidManifest.xml:28:13-37
+111
+112        <provider
+112-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/ahmad/.gradle/caches/8.9/transforms/8c20e758f764e1c64827bbc094413782/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:24:9-32:20
+113            android:name="androidx.startup.InitializationProvider"
+113-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/ahmad/.gradle/caches/8.9/transforms/8c20e758f764e1c64827bbc094413782/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:25:13-67
+114            android:authorities="com.example.antrian_kiosk.androidx-startup"
+114-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/ahmad/.gradle/caches/8.9/transforms/8c20e758f764e1c64827bbc094413782/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:26:13-68
+115            android:exported="false" >
+115-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/ahmad/.gradle/caches/8.9/transforms/8c20e758f764e1c64827bbc094413782/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:27:13-37
+116            <meta-data
+116-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/ahmad/.gradle/caches/8.9/transforms/8c20e758f764e1c64827bbc094413782/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:29:13-31:52
+117                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+117-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/ahmad/.gradle/caches/8.9/transforms/8c20e758f764e1c64827bbc094413782/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:30:17-78
+118                android:value="androidx.startup" />
+118-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/ahmad/.gradle/caches/8.9/transforms/8c20e758f764e1c64827bbc094413782/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:31:17-49
+119            <meta-data
+119-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+120                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+120-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+121                android:value="androidx.startup" />
+121-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+122        </provider>
+123
+124        <receiver
+124-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+125            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+125-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+126            android:directBootAware="false"
+126-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+127            android:enabled="true"
+127-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+128            android:exported="true"
+128-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+129            android:permission="android.permission.DUMP" >
+129-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+130            <intent-filter>
+130-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+131                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+131-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+131-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+132            </intent-filter>
+133            <intent-filter>
+133-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+134                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+134-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+134-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+135            </intent-filter>
+136            <intent-filter>
+136-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+137                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+137-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+137-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+138            </intent-filter>
+139            <intent-filter>
+139-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+140                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+140-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+140-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/ahmad/.gradle/caches/8.9/transforms/0eb6a1b16cd906ebd9466f9030281604/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+141            </intent-filter>
+142        </receiver>
+143    </application>
+144
+145</manifest>

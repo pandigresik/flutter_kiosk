@@ -1,0 +1,13 @@
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <limit-password key="limit-password" />
+        <watch-login key="watch-login" />
+        <reset-password key="reset-password" />
+        <force-lock key="force-lock" />
+        <wipe-data key="wipe-data" />
+        <expire-password key="expire-password" />
+        <encrypted-storage key="encrypted-storage" />
+        <disable-camera key="disable-camera" />
+        <disable-keyguard-features key="disable-keyguard-features" />
+    </uses-policies>
+</device-admin>
